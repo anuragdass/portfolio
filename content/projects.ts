@@ -23,7 +23,7 @@ export const projects: Project[] = [
     details: [
       { label: "Role", value: "Software Engineer, Cynet" },
       { label: "Award", value: "Product of the Year" },
-      { label: "Accuracy", value: "86% on a 100-question test set" },
+      { label: "Accuracy", value: "96% on a 100-question test set" },
       { label: "Cost", value: "About $0.05 per answer" },
     ],
     technologies: ["Python", "LangChain", "Text-to-SQL", "BigQuery", "Terraform", "Google Cloud"],
@@ -72,6 +72,7 @@ export const projects: Project[] = [
     ],
     technologies: ["Python", "FastAPI", "LangChain", "Celery", "PostgreSQL", "Redis", "Docker"],
     image: { src: "/images/projects/applywell.webp", alt: "Applywell logo" },
+    githubUrl: "https://github.com/anuragdass/applywell",
   },
   {
     title: "RocketRecall",

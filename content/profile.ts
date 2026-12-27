@@ -166,7 +166,7 @@ export const experience: Role[] = [
     work: [
       {
         title: "Text-to-SQL analytics agent",
-        body: "A LangChain agent that lets managers query BigQuery in plain language. It reaches 86% execution accuracy on a 100-question golden set that re-runs in CI on every prompt or model change, at about $0.05 per answer.",
+        body: "A LangChain agent that lets managers query BigQuery in plain language. It reaches 96% execution accuracy on a 100-question golden set that re-runs in CI on every prompt or model change, at about $0.05 per answer.",
         award: "Product of the Year Award",
       },
       {
