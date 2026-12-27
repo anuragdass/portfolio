@@ -58,7 +58,7 @@ export default function ProjectCard({ project, flipped, placeholder }: Props) {
           <p className="mt-5 text-lg text-muted">{project.description}</p>
           <dl className="mt-7">
             {project.details.map((d) => (
-              <div key={d.label} className="grid grid-cols-[6rem_1fr] gap-4 border-t border-line py-2.5">
+              <div key={d.label} className="grid grid-cols-[7rem_1fr] gap-4 border-t border-line py-2.5">
                 <dt className="text-muted">{d.label}</dt>
                 <dd>{d.value}</dd>
               </div>
