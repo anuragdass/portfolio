@@ -1,29 +1,33 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Stack from "@/components/Stack";
-import Capabilities from "@/components/Capabilities";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
+import About from "@/components/About";
 import Contact from "@/components/Contact";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Nav from "@/components/Nav";
+import Projects from "@/components/Projects";
+import Scene from "@/components/Scene";
+import Skills from "@/components/Skills";
 
 export default function Home() {
   return (
     <>
-      {/* Film-grain noise overlay */}
-      <div className="noise" aria-hidden="true" />
-
+      <a
+        href="#main"
+        className="button button-solid fixed left-4 top-3 z-50 -translate-y-24 focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <Scene />
       <Nav />
-
-      <main className="pt-20">
+      {/* Each section names its theme in data-stage; the 3D scene follows their order. */}
+      <main id="main">
         <Hero />
-        <Stack />
-        <Capabilities />
-        <Projects />
+        <About />
+        <Skills />
         <Experience />
+        <Projects />
         <Contact />
       </main>
-
       <Footer />
     </>
   );

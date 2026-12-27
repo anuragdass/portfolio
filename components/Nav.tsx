@@ -1,150 +1,90 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { profile } from "@/content/profile";
 
-/* Order matches page flow: Hero → Stack → … → Projects → … → Experience → Contact */
-const NAV_ITEMS = [
-  { label: "/STACK", href: "#stack" },
-  { label: "/PROJECTS", href: "#projects" },
-  { label: "/EXPERIENCE", href: "#experience" },
-  { label: "/CONTACT", href: "#contact" },
-] as const;
-
-const MOBILE_ITEMS = [
-  { icon: "memory", short: "TECH" },
-  { icon: "terminal", short: "WORK" },
-  { icon: "history", short: "BIO" },
-  { icon: "alternate_email", short: "MAIL" },
-] as const;
-
-function sectionIdFromHref(href: string) {
-  return href.startsWith("#") ? href.slice(1) : "";
-}
+const LINKS = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Nav() {
-  const desktopLinksRef = useRef<(HTMLAnchorElement | null)[]>([]);
-  const mobileLinksRef = useRef<(HTMLAnchorElement | null)[]>([]);
-
-  const updateActiveFromScroll = useCallback(() => {
-    const sections = document.querySelectorAll("section[id]");
-    let current = "";
-    sections.forEach((section) => {
-      const top = (section as HTMLElement).offsetTop;
-      if (window.scrollY >= top - 150) {
-        current = section.getAttribute("id") ?? "";
-      }
-    });
-
-    NAV_ITEMS.forEach((item, i) => {
-      const id = sectionIdFromHref(item.href);
-      const isActive = Boolean(current && id === current);
-
-      const desktop = desktopLinksRef.current[i];
-      if (desktop) {
-        desktop.classList.toggle("nav-link-active", isActive);
-        desktop.classList.toggle("text-[#f9f5f8]/60", !isActive);
-        if (isActive) {
-          desktop.classList.remove("text-[#f9f5f8]/60");
-        }
-      }
-
-      const mobile = mobileLinksRef.current[i];
-      if (mobile) {
-        mobile.classList.toggle("mobile-nav-link-active", isActive);
-        mobile.classList.toggle("text-[#f9f5f8]/40", !isActive);
-        if (isActive) mobile.setAttribute("aria-current", "page");
-        else mobile.removeAttribute("aria-current");
-      }
-    });
-  }, []);
-
-  const scheduleNavUpdate = useCallback(() => {
-    window.requestAnimationFrame(() => {
-      window.setTimeout(updateActiveFromScroll, 400);
-    });
-  }, [updateActiveFromScroll]);
+  const [current, setCurrent] = useState("home");
+  const menuRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    updateActiveFromScroll();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    document.querySelectorAll("section[data-stage]").forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
 
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    window.addEventListener("hashchange", updateActiveFromScroll);
-    window.addEventListener("resize", updateActiveFromScroll);
-
-    return () => {
-      window.removeEventListener("scroll", updateActiveFromScroll);
-      window.removeEventListener("hashchange", updateActiveFromScroll);
-      window.removeEventListener("resize", updateActiveFromScroll);
-    };
-  }, [updateActiveFromScroll]);
+  const close = () => menuRef.current?.close();
 
   return (
-    <>
-      {/* ── Desktop Nav ─────────────────────────────────────────────────── */}
-      <nav
-        aria-label="Primary navigation"
-        className="fixed top-0 w-full z-50 bg-[#0e0e10]/80 backdrop-blur-xl border-b border-[#00FF88]/10 flex justify-between items-center px-8 h-20"
-      >
-        <div className="font-headline font-bold text-xl tracking-tighter text-[#f9f5f8]">
-          ANURAG DAS
-        </div>
-
-        <div
-          id="main-nav"
-          className="hidden md:flex gap-8 font-headline tracking-tight uppercase text-sm"
-        >
-          {NAV_ITEMS.map(({ label, href }, i) => (
-            <a
-              key={label}
-              href={href}
-              ref={(el) => {
-                desktopLinksRef.current[i] = el;
-              }}
-              onClick={scheduleNavUpdate}
-              className="text-[#f9f5f8]/60 hover:text-[#f9f5f8] transition-colors"
-            >
-              {label}
-            </a>
-          ))}
-        </div>
-
-        <a
-          href="https://drive.google.com/drive/folders/1Pj2Xu3SNt0OY_2vZpEbWBX0shhzCCVB3"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-[#00FF88] text-on-primary px-6 py-2 font-headline font-bold text-xs tracking-widest hover:bg-[#00ed7e] transition-all active:opacity-80"
-        >
-          RESUME
+    <header className="fixed inset-x-0 top-0 z-40">
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 border-b border-line bg-bg transition-opacity duration-300 ${
+          current === "home" ? "opacity-0" : "opacity-100"
+        }`}
+      />
+      <nav aria-label="Main" className="relative flex h-16 items-center justify-between px-5 sm:px-8 lg:px-12">
+        <a href="#home" className="title py-2 text-lg">
+          {profile.name}
         </a>
+        <ul className="hidden items-center gap-8 md:flex">
+          {LINKS.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                aria-current={current === l.id ? "location" : undefined}
+                className="py-2 underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-2"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="button !min-h-10 !px-5">
+              Resume
+            </a>
+          </li>
+        </ul>
+        <button type="button" onClick={() => menuRef.current?.showModal()} className="-mr-2 min-h-11 px-2 font-semibold md:hidden">
+          Menu
+        </button>
       </nav>
 
-      {/* ── Mobile Bottom Nav ───────────────────────────────────────────── */}
-      <nav
-        aria-label="Mobile navigation"
-        className="fixed bottom-0 w-full z-50 sm:hidden bg-[#0e0e10]/90 backdrop-blur-lg border-t border-[#00FF88]/20 flex justify-around items-center h-16 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(0,255,136,0.1)]"
-      >
-        {NAV_ITEMS.map(({ href }, i) => {
-          const { icon, short } = MOBILE_ITEMS[i];
-          return (
-            <a
-              key={href}
-              href={href}
-              ref={(el) => {
-                mobileLinksRef.current[i] = el;
-              }}
-              onClick={scheduleNavUpdate}
-              className="flex min-w-[3.5rem] flex-col items-center justify-center gap-0.5 text-[#f9f5f8]/40 transition-colors duration-200 active:opacity-80"
-            >
-              <span className="material-symbols-outlined text-xl leading-none">
-                {icon}
-              </span>
-              <span className="font-label text-[8px] tracking-widest uppercase leading-none">
-                {short}
-              </span>
+      <dialog ref={menuRef} aria-label="Menu" className="menu">
+        <div className="flex h-16 items-center justify-between px-5 sm:px-8">
+          <span className="title text-lg">{profile.name}</span>
+          <button type="button" onClick={close} className="-mr-2 min-h-11 px-2 font-semibold">
+            Close
+          </button>
+        </div>
+        <ul className="px-5 pt-8 sm:px-8">
+          {LINKS.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} onClick={close} className="display block py-3 text-[2.6rem]">
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-8">
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="button button-solid">
+              Resume
             </a>
-          );
-        })}
-      </nav>
-    </>
+          </li>
+        </ul>
+      </dialog>
+    </header>
   );
 }

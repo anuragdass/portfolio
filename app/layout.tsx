@@ -1,55 +1,30 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter, Space_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["300", "400", "500", "600", "700"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600"],
-});
-
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  variable: "--font-space-mono",
-  weight: ["400", "700"],
-});
+const title = "Anurag Das, AI Engineer";
+const description =
+  "AI engineer building agents, retrieval and text-to-SQL systems in Python and React on Google Cloud.";
 
 export const metadata: Metadata = {
-  icons: {
-    icon: [{ url: "/images/profile.png", type: "image/png" }],
-    apple: "/images/profile.png",
-  },
-  title: "Anurag Das — Backend & AI Engineer",
-  description:
-    "Backend architect specialising in scalable systems and production-grade Generative AI. MCA in AI & ML, SRHU — 9.1 CGPA.",
-  openGraph: {
-    title: "Anurag Das — Backend & AI Engineer",
-    description:
-      "Building scalable backend systems and production-grade Generative AI solutions with a focus on low-latency performance.",
-    type: "website",
-  },
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: "#050505" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable}`}
-    >
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-        />
-      </head>
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" className={archivo.variable}>
       <body>{children}</body>
     </html>
   );

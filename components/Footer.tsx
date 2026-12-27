@@ -1,38 +1,17 @@
-"use client";
+import { profile } from "@/content/profile";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer
-      aria-label="Site footer"
-      className="bg-[#0e0e10] flex flex-col md:flex-row justify-between items-center gap-8 w-full border-t border-[#1f1f22] py-12 px-8"
-    >
-      <div className="text-[#f9f5f8] font-headline font-bold uppercase tracking-widest">
-        ANURAG DAS
-      </div>
-
-      <div className="font-label text-xs tracking-[0.2em] text-[#f9f5f8]/30 uppercase">
-        ©{year} CORE_PROTOCOL // ALL RIGHTS RESERVED
-      </div>
-
-      <div className="flex gap-8 font-label text-xs tracking-[0.2em] uppercase">
-        <a
-          href="https://github.com/anuragdass"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#f9f5f8]/30 hover:text-[#00FF88] hover:tracking-[0.3em] transition-all duration-500"
-        >
-          GITHUB
-        </a>
-        <a
-          href="https://linkedin.com/in/anuragdas99"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#f9f5f8]/30 hover:text-[#00FF88] hover:tracking-[0.3em] transition-all duration-500"
-        >
-          LINKEDIN
-        </a>
+    <footer className="border-t border-line bg-bg px-5 py-8 sm:px-8 lg:px-12">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <ul className="flex flex-wrap gap-x-7 gap-y-2">
+          <li><a className="link" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a className="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a className="link" href="#home">Back to top</a></li>
+        </ul>
       </div>
     </footer>
   );

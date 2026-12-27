@@ -1,25 +1,24 @@
 # Portfolio — Anurag Das
 
-Personal site for a backend / AI engineer: single-page layout with hero, stack, capabilities, projects, experience, and contact. Visual design follows a **tech-noir** palette (deep blacks, electric green accents).
+Personal site for an AI engineer: one page with an introduction, about, skills, experience, projects and contact. The design is black and white, with a 3D scene that rearranges itself for each section.
 
 ## Stack
 
 - **Next.js** 16 (App Router) with **static export** (`output: "export"`)
-- **React** 19, **TypeScript**
-- **Tailwind CSS** v4 (`@import "tailwindcss"` + `@theme` tokens in `app/globals.css`)
+- **React** 19, **TypeScript**, **Tailwind CSS** v4
+- **Three.js** for the 3D scene
 - **Supabase** (client-only) for the contact form
-- **Google Fonts**: Space Grotesk, Inter, Space Mono (via `next/font`)
+- **Archivo** variable font, via `next/font`
 
-## Project layout
+## Editing content
 
 | Path | Purpose |
 |------|---------|
-| `app/page.tsx` | Composes sections + global noise overlay |
-| `app/layout.tsx` | Fonts, metadata |
-| `app/globals.css` | Design tokens, animations, utilities (noise, scanlines, ghost-border) |
-| `components/` | `Nav`, `Hero`, `Stack`, `Capabilities`, `Projects`, `Experience`, `Contact`, `Footer` |
-| `lib/supabase.ts` | Supabase browser client |
-| `public/` | Static assets (e.g. profile image, `resume-anurag-das.pdf`) |
+| `content/profile.ts` | Bio, results, skills, experience, awards, education, links |
+| `content/projects.ts` | Projects. Add entries here; the showcase shows placeholders while the list is empty |
+| `components/` | Page sections |
+| `lib/scene.ts` | 3D scene and its layout for each section |
+| `app/globals.css` | Colours, type and motion |
 
 ## Environment variables
 
@@ -45,7 +44,7 @@ npm run lint
 
 ## Resume
 
-The nav **RESUME** control downloads `public/resume-anurag-das.pdf`. Replace that file to update the CV without code changes.
+The **Resume** button opens the link set as `resume` in `content/profile.ts`.
 
 ## License
 
