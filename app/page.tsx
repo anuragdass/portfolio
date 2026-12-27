@@ -7,10 +7,15 @@ import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
 import Scene from "@/components/Scene";
 import Skills from "@/components/Skills";
+import { structuredData } from "@/lib/seo";
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <a
         href="#main"
         className="button button-solid fixed left-4 top-3 z-50 -translate-y-24 focus:translate-y-0"

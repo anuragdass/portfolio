@@ -1,6 +1,8 @@
 /** Professional details shown on the site. Every fact here comes from the resume. */
 
 export const profile = {
+  /** Public address of the site. Canonical links, the sitemap and llms.txt all use it. */
+  url: "https://anuragdass.vercel.app",
   name: "Anurag Das",
   role: "AI Engineer",
   location: "Dehradun, India",

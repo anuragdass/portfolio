@@ -10,7 +10,8 @@ export default function Hero() {
       className="flex min-h-svh flex-col justify-end px-5 pb-8 pt-24 sm:px-8 lg:px-12 lg:pb-10"
     >
       <h1 aria-label={profile.name} className="display hero-name -ml-[0.05em]">
-        <span>{first}</span>
+        {/* The space keeps the name as two words for crawlers that read plain text. */}
+        <span>{first}</span>{" "}
         <span>{last}</span>
       </h1>
       <div className="hero-after mt-8 flex flex-col gap-7 lg:mt-12 lg:flex-row lg:items-end lg:justify-between">

@@ -16,6 +16,7 @@ Personal site for an AI engineer: one page with an introduction, about, skills, 
 |------|---------|
 | `content/profile.ts` | Bio, results, skills, experience, awards, education, links |
 | `content/projects.ts` | Projects. Add entries here; the showcase shows placeholders while the list is empty |
+| `lib/seo.ts` | Structured data and `llms.txt`, both built from the content files |
 | `components/` | Page sections |
 | `lib/scene.ts` | 3D scene and its layout for each section |
 | `app/globals.css` | Colours, type and motion |
