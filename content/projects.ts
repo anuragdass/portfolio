@@ -63,20 +63,6 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Applywell",
-    description:
-      "My own project: a job application agent. Today it reads your resume, finds open jobs that fit and lets you choose. Filling in and sending applications comes next.",
-    highlight: { value: "3", label: "job sources: Greenhouse, Ashby and Lever" },
-    details: [
-      { label: "Role", value: "Creator" },
-      { label: "Status", value: "In progress" },
-      { label: "Control", value: "You confirm what it read from your resume" },
-    ],
-    technologies: ["Python", "FastAPI", "LangChain", "Celery", "PostgreSQL", "Redis", "Docker"],
-    image: { src: "/images/projects/applywell.webp", alt: "Applywell logo" },
-    githubUrl: "https://github.com/anuragdass/applywell",
-  },
-  {
     title: "RocketRecall",
     description:
       "A study platform that helps students remember what they learn through spaced repetition. I designed the engine that schedules their reviews, the pipeline that generates question images, and the live chat.",
