@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: profile.name, url: profile.url }],
   alternates: { canonical: "/" },
+  verification: { google: "twjPCW-LqXvrFzhhYCtdYAWTty6axJ5jV7TXjqM3Q70" },
   openGraph: { title, description, url: "/", siteName: profile.name, locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image", title, description },
   robots: {
