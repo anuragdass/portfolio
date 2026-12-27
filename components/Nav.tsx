@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 
 const LINKS = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -37,7 +37,7 @@ export default function Nav() {
         }`}
       />
       <nav aria-label="Main" className="relative flex h-16 items-center justify-between px-5 sm:px-8 lg:px-12">
-        <a href="#home" className="title py-2 text-lg">
+        <a href="#home" className="title tap text-lg">
           {profile.name}
         </a>
         <ul className="hidden items-center gap-8 md:flex">
@@ -46,14 +46,14 @@ export default function Nav() {
               <a
                 href={`#${l.id}`}
                 aria-current={current === l.id ? "location" : undefined}
-                className="py-2 underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-2"
+                className="tap underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-2"
               >
                 {l.label}
               </a>
             </li>
           ))}
           <li>
-            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="button !min-h-10 !px-5">
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="button !min-h-11 !px-5">
               Resume
             </a>
           </li>

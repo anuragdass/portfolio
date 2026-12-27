@@ -28,7 +28,7 @@ export default function Skills() {
   return (
     <section id="skills" data-stage="dark" aria-labelledby="skills-title" className="px-5 py-28 sm:px-8 lg:px-12 lg:py-44">
       <div className="mx-auto max-w-[88rem]">
-        <h2 id="skills-title" className="display display-section enter-wide max-w-4xl">
+        <h2 id="skills-title" className="display display-section enter max-w-4xl">
           Skills
         </h2>
         <ul ref={listRef} className="mt-14 lg:mt-24 lg:w-7/12">

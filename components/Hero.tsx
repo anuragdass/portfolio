@@ -14,9 +14,12 @@ export default function Hero() {
         <span>{last}</span>
       </h1>
       <div className="hero-after mt-8 flex flex-col gap-7 lg:mt-12 lg:flex-row lg:items-end lg:justify-between">
-        <p className="title max-w-2xl text-xl sm:text-2xl lg:text-[1.75rem]">
-          {profile.role} in {profile.location}. {profile.intro}
-        </p>
+        <div className="max-w-2xl">
+          <p className="title text-[clamp(1.875rem,3.6vw,3.5rem)]">{profile.role}</p>
+          <p className="mt-3 text-lg text-muted sm:text-xl lg:mt-4">
+            {profile.intro} Based in {profile.location}.
+          </p>
+        </div>
         <div className="flex flex-wrap gap-3">
           <a href="#projects" className="button button-solid">
             See projects

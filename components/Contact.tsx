@@ -67,8 +67,10 @@ export default function Contact() {
   return (
     <section id="contact" data-stage="dark" aria-labelledby="contact-title" className="px-5 py-28 sm:px-8 lg:px-12 lg:py-44">
       <div className="mx-auto grid max-w-[88rem] gap-16 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
-          <h2 id="contact-title" className="display display-section enter-wide">
+        <div className="relative lg:col-span-7">
+          {/* The 3D speech bubble is drawn here on large screens. */}
+          <div data-bubble aria-hidden="true" className="absolute right-0 top-0 hidden aspect-square w-[30%] lg:block" />
+          <h2 id="contact-title" className="display display-section enter">
             Let’s talk
           </h2>
           <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end lg:flex-col lg:items-start xl:flex-row xl:items-end">
@@ -79,17 +81,17 @@ export default function Contact() {
               height={1500}
               className="h-auto w-52 shrink-0 sm:w-64"
             />
-            <ul className="ground w-fit space-y-3 text-lg">
+            <ul className="w-fit text-lg">
               <li>
-                <a className="link [overflow-wrap:anywhere]" href={`mailto:${profile.email}`}>{profile.email}</a>
+                <a className="link tap [overflow-wrap:anywhere]" href={`mailto:${profile.email}`}>{profile.email}</a>
               </li>
               <li>
-                <a className="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a className="link tap" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               </li>
               <li>
-                <a className="link" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a className="link tap" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
               </li>
-              <li className="text-muted">{profile.location}</li>
+              <li className="tap text-muted">{profile.location}</li>
             </ul>
           </div>
         </div>

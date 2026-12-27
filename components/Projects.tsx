@@ -18,7 +18,7 @@ export default function Projects() {
   return (
     <section id="projects" data-stage="light" aria-labelledby="projects-title" className="px-5 py-28 sm:px-8 lg:px-12 lg:py-44">
       <div className="mx-auto max-w-[88rem]">
-        <h2 id="projects-title" className="display display-section enter-wide">
+        <h2 id="projects-title" className="display display-section enter">
           Projects
         </h2>
         {empty && <p className="mt-6 text-lg text-muted">Project details are on the way.</p>}

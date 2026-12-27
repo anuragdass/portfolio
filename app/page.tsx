@@ -19,13 +19,13 @@ export default function Home() {
       </a>
       <Scene />
       <Nav />
-      {/* Each section names its theme in data-stage; the 3D scene follows their order. */}
+      {/* Each section names its theme in data-stage; STAGES in lib/scene.ts follows their order. */}
       <main id="main">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
         <Projects />
+        <Experience />
+        <Skills />
+        <About />
         <Contact />
       </main>
       <Footer />

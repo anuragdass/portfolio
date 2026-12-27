@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { SceneHandle } from "@/lib/scene";
 
-/** Fixed 3D backdrop. Also sets the page theme from the section in view. */
+/** Fixed 3D backdrop. Also sets the header theme from the section beneath it. */
 export default function Scene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -18,7 +18,7 @@ export default function Scene() {
           }
         }
       },
-      { rootMargin: "-50% 0px -50% 0px" },
+      { rootMargin: "-4% 0px -96% 0px" },
     );
     sections.forEach((s) => themes.observe(s));
     return () => themes.disconnect();

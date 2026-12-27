@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
-/* The page has two themes, black and white. Registering the two colours lets
-   the browser animate them, so everything derived from them fades together. */
-@property --bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #050505;
-}
-@property --fg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f4f4f4;
-}
-
-:root {
+/* Two themes, black and white. Each section carries its own, so the change
+   scrolls past as an edge. data-theme on the root colours the fixed header. */
+:root,
+[data-theme="dark"],
+[data-stage] {
   --bg: #050505;
   --fg: #f4f4f4;
   --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 20%, var(--bg));
   --field: color-mix(in srgb, var(--fg) 55%, var(--bg));
   --raised: color-mix(in srgb, var(--fg) 7%, var(--bg));
+  color: var(--fg);
   color-scheme: dark;
 }
-:root[data-theme="light"] {
+:root[data-theme="light"],
+[data-stage="light"] {
   --bg: #f4f4f4;
   --fg: #050505;
   color-scheme: light;
+}
+
+/* The section background sits below the 3D canvas (z-index -10), and the
+   content above it. */
+[data-stage] {
+  position: relative;
+  overflow: clip;
+}
+[data-stage]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  background: var(--bg);
 }
 
 @theme inline {
@@ -40,7 +47,6 @@
 
 html {
   background: var(--bg);
-  color: var(--fg);
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
 }
@@ -89,7 +95,7 @@ p {
   line-height: 1.15;
 }
 .hero-name {
-  font-size: clamp(3.4rem, 14.6vw, 17rem);
+  font-size: clamp(3rem, 10.5vw, 12.5rem);
   line-height: 0.82;
 }
 .hero-name span {
@@ -129,6 +135,13 @@ p {
   cursor: progress;
 }
 
+/* Comfortable touch height without changing how a text link looks. */
+.tap {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
 .link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -162,9 +175,6 @@ dialog.menu {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-    transition:
-      --bg 0.6s ease,
-      --fg 0.6s ease;
   }
   .button {
     transition:
@@ -196,17 +206,6 @@ dialog.menu {
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
-    .enter-wide {
-      animation: widen-scroll linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 32%;
-    }
-    .bar {
-      transform-origin: left;
-      animation: grow linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 35%;
-    }
   }
 }
 
@@ -217,21 +216,10 @@ dialog.menu {
     transform: translateY(0.18em);
   }
 }
-@keyframes widen-scroll {
-  from {
-    font-stretch: 75%;
-    opacity: 0.1;
-  }
-}
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(2.5rem);
-  }
-}
-@keyframes grow {
-  from {
-    transform: scaleX(0);
   }
 }
 @keyframes fade {

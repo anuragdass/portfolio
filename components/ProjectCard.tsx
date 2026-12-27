@@ -27,8 +27,9 @@ export default function ProjectCard({ project, flipped, placeholder }: Props) {
   ].filter((l) => placeholder || l.href);
 
   return (
-    // On large screens each card holds its place while the next slides over it.
-    <article className="border border-fg bg-bg lg:sticky lg:top-24">
+    // Each card holds its place while the next slides over it, but only where the
+    // window is tall enough to show a whole card first.
+    <article className="border border-fg bg-bg [@media(min-width:80rem)_and_(min-height:50rem)]:sticky [@media(min-width:80rem)_and_(min-height:50rem)]:top-20">
       <div className="grid lg:min-h-[34rem] lg:grid-cols-12">
         <div
           onPointerMove={tilt}
@@ -55,7 +56,13 @@ export default function ProjectCard({ project, flipped, placeholder }: Props) {
         </div>
         <div className="flex flex-col p-6 sm:p-9 lg:col-span-5 lg:p-10">
           <h3 className="display text-3xl lg:text-[2.6rem]">{project.title}</h3>
-          <p className="mt-5 text-lg text-muted">{project.description}</p>
+          {project.highlight && (
+            <p className="mt-5">
+              <span className="display block text-5xl tabular-nums lg:text-6xl">{project.highlight.value}</span>
+              <span className="mt-2 block">{project.highlight.label}</span>
+            </p>
+          )}
+          <p className="mt-5 text-muted">{project.description}</p>
           <dl className="mt-7">
             {project.details.map((d) => (
               <div key={d.label} className="grid grid-cols-[7rem_1fr] gap-4 border-t border-line py-2.5">

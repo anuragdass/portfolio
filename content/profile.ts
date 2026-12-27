@@ -8,7 +8,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/anuragdas99",
   github: "https://github.com/anuragdass",
   resume:
-    "https://drive.google.com/drive/folders/1Pj2Xu3SNt0OY_2vZpEbWBX0shhzCCVB3",
+    "https://drive.google.com/drive/folders/11Wrh68QMOoSf1LiYX1NvapLuiO8zimu7",
   intro:
     "I build agents, retrieval and text-to-SQL systems, and take them from first prototype to production.",
   about: [
@@ -18,39 +18,44 @@ export const profile = {
 } as const;
 
 export type Improvement = {
-  label: string;
+  title: string;
   context: string;
   before: string;
-  after: string;
-  /** Length of each bar, 0–1, proportional to the real values. */
-  beforeBar: number;
-  afterBar: number;
+  now: string;
+  metrics: { value: string; label: string }[];
 };
 
 export const improvements: Improvement[] = [
   {
-    label: "Compliance review, per case",
-    context: "AI compliance automation, Cynet",
-    before: "~25 min",
-    after: "~4 min",
-    beforeBar: 1,
-    afterBar: 0.16,
+    title: "Compliance review",
+    context: "Compliance agent, Cynet",
+    before: "Each case took a person around half an hour, and waited until someone was free.",
+    now: "An incoming email starts a LangGraph workflow through Pub/Sub. It checks the records and screenshots against the rules and replies with a verdict. Unclear cases go to a person.",
+    metrics: [
+      { value: "~1 min", label: "per case, down from ~30" },
+      { value: "91%", label: "agreement with human reviewers on 100 cases" },
+    ],
   },
   {
-    label: "Retrieval recall at 15",
-    context: "Enterprise RAG assistant, Cynet",
-    before: "0.64",
-    after: "0.86",
-    beforeBar: 0.64,
-    afterBar: 0.86,
+    title: "Company knowledge",
+    context: "CynetGPT, Cynet",
+    before: "Answers were spread across each department’s documents, including 3,000+ contracts, and finding one took a long manual search.",
+    now: "Documents are organised by department. People ask in plain language and get cited answers, drawn only from the departments they have access to.",
+    metrics: [
+      { value: "6 s", label: "p95 response time" },
+      { value: "0.86", label: "recall at 15, up from 0.64" },
+      { value: "0.66", label: "MRR, up from 0.42" },
+    ],
   },
   {
-    label: "Candidate search",
-    context: "Analytics platform, Cynet",
-    before: "~27 s",
-    after: "2–5 s",
-    beforeBar: 1,
-    afterBar: 0.185,
+    title: "Access to company data",
+    context: "Rupert, Cynet",
+    before: "Managers, CSMs and recruiters had to ask the data team, with delays at several levels.",
+    now: "They ask Rupert directly. This skill-based LangChain agent turns each question into SQL and returns the answer.",
+    metrics: [
+      { value: "96 of 100", label: "golden-set questions answered correctly" },
+      { value: "9 s", label: "p95 response time" },
+    ],
   },
 ];
 
@@ -175,7 +180,7 @@ export const experience: Role[] = [
       },
       {
         title: "AI compliance automation",
-        body: "An event-driven LangGraph pipeline that investigates ownership disputes and policy violations. Review time fell from about 25 to 4 minutes per case, with 91% agreement with human reviewers on 100 cases.",
+        body: "An event-driven LangGraph pipeline that investigates ownership disputes and policy violations. Review time fell from about 30 minutes to 1 per case, with 91% agreement with human reviewers on 100 cases.",
       },
       {
         title: "MCP servers and LLM reporting",
@@ -214,7 +219,7 @@ export const experience: Role[] = [
 ];
 
 export const awards = [
-  { name: "Product of the Year Award", from: "Cynet, for the text-to-SQL agent" },
+  { name: "Product of the Year Award", from: "Cynet, for Rupert (text-to-SQL agent)" },
   { name: "Golden Contribution Award", from: "Cynet" },
   { name: "Technical Competency Recognition Award", from: "Rubico IT" },
 ] as const;
